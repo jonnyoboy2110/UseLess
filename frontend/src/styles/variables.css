@@ -1,0 +1,19 @@
+:root {
+  --bg: #0a0a0a;
+  --bg-2: #141414;
+  --card: #1b1b1b;
+  --card-2: #222222;
+  --accent: #76b900;
+  --accent-2: #a3d94b;
+  --text: #ffffff;
+  --text-2: #b3b3b3;
+  --text-3: #7d7d7d;
+  --border: #303030;
+  --danger: #ff6b4a;
+
+  --font: 'Inter', 'Roboto', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif;
+  --maxw: 1280px;
+  --nav-h: 72px;
+  --radius: 4px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

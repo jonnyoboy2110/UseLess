@@ -1,0 +1,108 @@
+import { useState } from 'react';
+import Hero from '../components/Hero.jsx';
+import SectionHeader from '../components/SectionHeader.jsx';
+import Button from '../components/Button.jsx';
+import { CAREERS, CULTURE } from '../data/company.js';
+import { MEDIA } from '../data/media.js';
+import Icon from '../components/Icon.jsx';
+
+// Inline application form for one role. Collects first + last name only.
+function ApplyForm({ role, onClose }) {
+  const [first, setFirst] = useState('');
+  const [last, setLast] = useState('');
+  const [submitted, setSubmitted] = useState(false);
+
+  const onSubmit = (e) => {
+    e.preventDefault();
+    if (!first.trim() || !last.trim()) return;
+    setSubmitted(true);
+  };
+
+  if (submitted) {
+    return (
+      <div className="apply apply--done" role="status">
+        <h4>Thank you, {first.trim()}.</h4>
+        <p>{CAREERS.applyMessage}</p>
+        <button type="button" className="apply__close" onClick={onClose}>Close</button>
+      </div>
+    );
+  }
+
+  return (
+    <form className="apply" onSubmit={onSubmit}>
+      <h4>Apply: {role.title}</h4>
+      <div className="apply__fields">
+        <label>
+          First name
+          <input type="text" value={first} onChange={(e) => setFirst(e.target.value)} required autoComplete="given-name" />
+        </label>
+        <label>
+          Last name
+          <input type="text" value={last} onChange={(e) => setLast(e.target.value)} required autoComplete="family-name" />
+        </label>
+      </div>
+      <div className="apply__actions">
+        <button type="submit" className="btn btn--primary"><span>Submit</span></button>
+        <button type="button" className="apply__close" onClick={onClose}>Cancel</button>
+      </div>
+    </form>
+  );
+}
+
+export default function Careers() {
+  const [openRole, setOpenRole] = useState(null);
+
+  return (
+    <>
+      <Hero
+        size="sm"
+        eyebrow={CAREERS.eyebrow}
+        title={CAREERS.heroTitle}
+        text={CAREERS.text}
+        background={MEDIA.backgrounds.careersHero}
+      >
+        <Button to="#roles" size="lg">View Open Roles</Button>
+        <Button to="/about#culture" variant="secondary" size="lg">Our Culture</Button>
+      </Hero>
+
+      <section className="section section--tight">
+        <div className="container">
+          <div className="grid grid--4">
+            {CULTURE.values.map((v) => (
+              <div key={v.title} className="card card--industry">
+                <span className="card__icon"><Icon name={v.icon} size={26} /></span>
+                <h3>{v.title}</h3>
+                <p className="muted">{v.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section" id="roles">
+        <div className="container">
+          <SectionHeader eyebrow="Open roles" title={CAREERS.title} />
+          <ul className="roles mt-48">
+            {CAREERS.roles.map((r) => (
+              <li key={r.title} className="roles__item">
+                <div className="roles__row">
+                  <div>
+                    <strong>{r.title}</strong>
+                    <span className="muted">{r.team} · {r.text}</span>
+                  </div>
+                  {openRole !== r.title && (
+                    <button type="button" className="card__link roles__apply" onClick={() => setOpenRole(r.title)}>
+                      Apply →
+                    </button>
+                  )}
+                </div>
+                {openRole === r.title && <ApplyForm role={r} onClose={() => setOpenRole(null)} />}
+              </li>
+            ))}
+          </ul>
+          <p className="fine-print mt-24">{CAREERS.note}</p>
+        </div>
+      </section>
+    </>
+  );
+}

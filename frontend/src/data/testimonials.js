@@ -1,0 +1,233 @@
+import { MEDIA } from './media.js';
+
+// Source: contentForAgent/customerAndNewsReviews.txt
+// Add new entries to these arrays; pages render them automatically.
+// `image`/`logo` point at /media files; missing files fall back to placeholders.
+
+export const PRESS_REVIEWS = [
+  {
+    id: 'nucleus-daily',
+    publication: 'Nucleus Daily',
+    descriptor: 'Technology & Enterprise Innovation Review',
+    badge: 'Editor’s Choice',
+    headline: 'The most unnecessary innovation of our generation.',
+    excerpt: [
+      'UseLess Technologies is fundamentally challenging everything we thought we knew about enterprise software. Their EATaaS™ framework represents a paradigm shift in how organizations approach digital infrastructure. Rather than continuously adding layers of technology, UseLess has identified an entirely new market opportunity: charging enterprises to remove the technology they previously paid someone else to install.',
+      'It’s disruptive, it’s counterintuitive, and frankly, it’s difficult to argue with the economics.',
+      'We’ve never seen a company so committed to doing so little with so much infrastructure.',
+    ],
+    attribution: 'Nucleus Daily Editorial Board',
+    logo: MEDIA.publications.nucleus,
+    link: '/newsroom',
+  },
+  {
+    id: 'techcrunchless',
+    publication: 'TechCrunchless',
+    descriptor: 'The Future of Technology, Whether We Need It or Not',
+    badge: null,
+    headline: 'UseLess raises the bar by lowering expectations.',
+    excerpt: [
+      'In an industry obsessed with scaling, automation, and artificial intelligence, UseLess is taking the road less traveled. Its proprietary LessOps™ architecture promises to reduce software dependencies through a sophisticated ecosystem of enterprise-grade elimination services.',
+      'Industry insiders are already describing the company’s approach as ‘reverse digital transformation.’',
+      'Sources close to the company suggest its upcoming EATaaS™ platform could fundamentally disrupt the $700 billion enterprise software market, potentially by convincing businesses to stop buying enterprise software altogether.',
+      'We remain cautiously confused.',
+    ],
+    attribution: 'TechCrunchless Technology Desk',
+    logo: MEDIA.publications.techcrunchless,
+    link: '/newsroom',
+  },
+  {
+    id: 'ms13',
+    publication: 'MS13',
+    descriptor: 'Territory, Leadership & Recurring Revenue Quarterly',
+    badge: 'Member Favorite',
+    headline: 'Finally, a vendor that understands the value of a recurring payment.',
+    excerpt: [
+      'For decades, our organization has relied on a simple, scalable subscription model: customers pay every month, and nobody asks how the monthly fee is calculated. When UseLess approached us with a similar model for software, we immediately understood the opportunity.',
+      'We used EATaaS™ to eliminate eleven internal applications, including a spreadsheet nobody was allowed to open. We then purchased a monitoring subscription to confirm that the spreadsheet stayed eliminated.',
+      'Our leadership has been in the protection business for a long time. We respect another organization that charges for the absence of a problem.',
+      'Five stars. Our accountants have been instructed to renew.',
+    ],
+    attribution: 'MS13 Editorial Council',
+    logo: MEDIA.publications.ms13,
+    link: '/newsroom',
+  },
+  {
+    id: 'anonymous-hacking-group',
+    publication: 'Anonymous Hacking Group',
+    descriptor: 'Collective Intelligence, Distributed Opinions & Unverified Press Releases',
+    badge: null,
+    headline: 'We are Anonymous. We do not forgive. We do not forget. We do renew.',
+    excerpt: [
+      'Our collective attempted to breach the UseLess website last quarter. We found seventeen layers of middleware, each protecting the one behind it, and a dashboard monitoring the dashboard that monitored the attempt. We gave up and purchased UseLess Architecture™.',
+      'We have since used LessOps™ to eliminate our IRC server, four forums, eleven encrypted chat applications and a Discord with 40,000 members, none of whom could be identified. Our operational security has never been better, as we no longer know what we are operating.',
+      'The Complexity Intelligence Index™ rated our infrastructure ‘Extremely Anonymous.’ We were not told what that means. We were invoiced.',
+      'Expect us. Please also expect our 90-day post-annihilation monitoring subscription.',
+    ],
+    attribution: 'Anonymous Hacking Group, Spokesperson (Unverified)',
+    logo: MEDIA.publications.anonymous,
+    link: '/newsroom',
+  },
+  {
+    id: 'amish-of-silicon-valley',
+    publication: 'The Amish of Silicon Valley',
+    descriptor: 'Plain Technology. Simply Expensive.',
+    badge: 'Community Endorsed',
+    headline: 'We use less technology than anyone. UseLess made it a subscription.',
+    excerpt: [
+      'Our community has always believed in simple living. We were therefore surprised to learn that a team of consultants could make our simplicity considerably more complicated.',
+      'UseLess helped us reduce our software footprint from zero applications to zero applications. The assessment took fourteen weeks, produced a 147-page PDF, and required us to print it on the single approved printer in the barn.',
+      'The elders reviewed the proposal for a Digital Minimalism Assessment™ and voted to approve it, in a barn, by candlelight, using a ledger. The ledger is now monitored by a dashboard.',
+      'We do not fully understand the dashboard. Neither does our one cautious elder with a laptop. We are told this is what scalable simplicity looks like.',
+    ],
+    attribution: 'Elder Council, The Amish of Silicon Valley',
+    logo: MEDIA.publications.amish,
+    link: '/newsroom',
+  },
+  {
+    id: 'silicon-valley-ledger',
+    publication: 'The Silicon Valley Ledger',
+    descriptor: 'Where Innovation Meets Valuation',
+    badge: 'Rating: Extremely Bullish',
+    headline: 'UseLess Technologies: A company worth watching, or perhaps not watching at all.',
+    excerpt: [
+      'UseLess is emerging as a potentially category-defining player in the enterprise annihilation space.',
+      'Its EATaaS™ offering introduces a new approach to technology lifecycle management, enabling businesses to systematically dismantle their software ecosystems while maintaining an ongoing relationship with the service provider responsible for dismantling them.',
+      'Our analysts estimate the addressable market could be substantial, particularly among organizations that have already invested heavily in software they no longer understand.',
+      'We have assigned the company a provisional rating of Extremely Bullish, pending further clarification of what the company actually does.',
+    ],
+    attribution: 'Silicon Valley Ledger',
+    logo: MEDIA.publications.ledger,
+    link: '/newsroom',
+  },
+];
+
+// Customer testimonials. `category`: 'Enterprise Customer' | 'Investor' | 'Industry'
+export const TESTIMONIALS = [
+  {
+    id: 'thompson',
+    name: 'Michael R. Thompson',
+    title: 'Chief Technology Officer',
+    company: 'Fortune 500 Financial Services Company',
+    category: 'Enterprise Customer',
+    headline: 'We eliminated 38 applications and introduced 42 new dependencies. The ROI is undeniable.',
+    quote: [
+      'Before UseLess, our technology ecosystem was fragmented across dozens of disconnected platforms. Our employees were spending hours navigating software just to complete basic operational tasks.',
+      'After implementing the LessOps™ framework, we now have a centralized platform that manages the decommissioning of our decentralized platforms.',
+      'The transformation has been incredible. We actually had to hire three additional IT administrators to manage the transition, but that’s what scalable innovation looks like.',
+      'UseLess didn’t just change our infrastructure. They changed the way we think about infrastructure.',
+    ],
+    image: MEDIA.customers.thompson,
+  },
+  {
+    id: 'walsh',
+    name: 'Jennifer Walsh',
+    title: 'VP of Digital Transformation',
+    company: 'Global Manufacturing Enterprise',
+    category: 'Enterprise Customer',
+    headline: 'We finally achieved digital minimalism. It only took 14 months.',
+    quote: [
+      'Our organization had accumulated years of unnecessary software investments, overlapping subscriptions, and redundant automation workflows.',
+      'UseLess came in and completely restructured our approach.',
+      'Their EATaaS™ framework allowed us to eliminate several legacy applications and replace them with a proprietary monitoring solution that ensures those applications remain eliminated.',
+      'We now have fewer applications, more dashboards, and significantly more visibility into the applications we no longer have.',
+      'I couldn’t recommend them more.',
+    ],
+    image: MEDIA.customers.walsh,
+  },
+  {
+    id: 'chen',
+    name: 'David Chen',
+    title: 'Chief Executive Officer',
+    company: 'Mid-Market Technology Startup',
+    category: 'Enterprise Customer',
+    headline: 'UseLess helped us do nothing at scale.',
+    quote: [
+      'As a growing organization, we were constantly being told that we needed more tools, more automation, and more integrations.',
+      'UseLess challenged that mentality.',
+      'Their consultants spent six weeks analyzing our workflows, followed by four weeks of stakeholder alignment, and another eight weeks developing a strategic roadmap.',
+      'The final recommendation was to stop using two applications.',
+      'We could have probably figured that out ourselves, but we wouldn’t have had the 147-page PDF to prove it.',
+    ],
+    image: MEDIA.customers.chen,
+  },
+  {
+    id: 'mitchell',
+    name: 'Robert Mitchell',
+    title: 'Director of IT Operations',
+    company: 'Healthcare Enterprise',
+    category: 'Enterprise Customer',
+    headline: 'The level of abstraction is unlike anything I’ve ever seen.',
+    quote: [
+      'UseLess introduced an entirely new architectural layer between our existing architectural layers.',
+      'At first, we were skeptical. We already had middleware managing our middleware integrations. The idea of introducing another abstraction seemed excessive.',
+      'But once we understood the strategic vision, everything clicked.',
+      'We now have a middleware orchestration layer that communicates with our middleware management platform to coordinate the deactivation of redundant middleware services.',
+      'It’s beautiful architecture. I don’t think anyone fully understands it, including our engineering team.',
+    ],
+    image: MEDIA.customers.mitchell,
+  },
+  {
+    id: 'anonymous-architect',
+    name: 'Senior Enterprise Architect',
+    title: 'Senior Enterprise Architect',
+    company: 'Global Consulting Firm (Anonymous Client)',
+    category: 'Enterprise Customer',
+    headline: 'I haven’t opened Excel in three months.',
+    quote: [
+      'Before UseLess, I was responsible for maintaining 17 different operational dashboards. Now I have one dashboard that monitors the other 17 dashboards to determine whether they’re still necessary.',
+      'It’s been a game changer.',
+      'I spend significantly less time doing actual work and significantly more time reviewing our operational efficiency metrics.',
+      'My productivity has never been lower, and my performance reviews have never been better.',
+    ],
+    image: MEDIA.customers.architect,
+  },
+  {
+    id: 'whitmore',
+    name: 'Thomas Whitmore',
+    title: 'Managing Partner',
+    company: 'Blackstone-ish Capital',
+    category: 'Investor',
+    headline: 'We see enormous potential in the annihilation economy.',
+    quote: [
+      'At first glance, UseLess appears to be solving a problem that shouldn’t exist. But that’s precisely what makes this opportunity so compelling.',
+      'The enterprise software market has spent decades creating unnecessary complexity. UseLess has identified a way to monetize the removal of that complexity through a recurring subscription model.',
+      'Their EATaaS™ framework represents a potentially unprecedented opportunity to establish a new asset class around the strategic elimination of digital assets.',
+      'We’re currently evaluating a potential Series A investment, subject to further clarification of the company’s long-term annihilation roadmap.',
+    ],
+    image: MEDIA.customers.whitmore,
+  },
+  {
+    id: 'foster',
+    name: 'Richard Foster',
+    title: 'Independent Strategic Advisor',
+    company: 'Former Big Four Management Consultant',
+    category: 'Industry',
+    headline: 'This is the consulting model we’ve been waiting for.',
+    quote: [
+      'Having spent 22 years advising Fortune 500 companies on digital transformation, I can confidently say that UseLess represents the natural evolution of enterprise consulting.',
+      'Traditional consulting firms tell you what to implement. UseLess tells you what to stop implementing, then charges you to implement the process of stopping.',
+      'It’s an incredibly elegant business model.',
+      'I only wish I’d thought of it before spending two decades implementing solutions that created the need for more solutions.',
+    ],
+    image: MEDIA.customers.foster,
+  },
+];
+
+export const REVIEW_SNIPPETS = [
+  { role: 'Chief Innovation Officer', text: 'UseLess has successfully transformed our operational inefficiencies into strategic inefficiency opportunities.' },
+  { role: 'Enterprise Architect', text: 'I’ve never seen so many layers of abstraction accomplish so little. Truly groundbreaking.' },
+  { role: 'IT Director', text: 'We reduced our software footprint by 60%. Our subscription costs increased by 85%. That’s innovation.' },
+  { role: 'Startup Founder', text: 'They told us we didn’t need their software. Then they sold us a platform to manage not needing their software.' },
+  { role: 'VP of Engineering', text: 'Our workflows are now 40% longer, but our architecture diagrams have never looked better.' },
+  { role: 'Procurement Director', text: 'Finally, a vendor who understands that eliminating software should require a five-year enterprise contract.' },
+  { role: 'Chief Digital Officer', text: 'UseLess didn’t just disrupt our workflows. They disrupted our understanding of what a workflow actually is.' },
+];
+
+export const REVIEW_STATS = [
+  { value: '98.7%', label: 'Customer Satisfaction', note: 'Based on customers who completed onboarding.' },
+  { value: '73%', label: 'Software Reduced', note: 'Average reduction in applications identified as unnecessary.' },
+  { value: '4.9/5', label: 'Enterprise Rating', note: 'Across verified enterprise customer experiences.' },
+  { value: '340%', label: 'Increase in Synergy', note: 'Measured using our proprietary Synergy Quantification Index™.' },
+];
+
