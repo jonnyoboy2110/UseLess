@@ -11,7 +11,7 @@ import {
 } from '../data/site.js';
 
 const SOCIALS = [
-  { label: 'LinkedIn', Icon: Linkedin },
+  { label: 'LinkedIn', Icon: Linkedin, href: 'https://www.linkedin.com/company/useless-technologies' },
   { label: 'X', Icon: Twitter },
   { label: 'YouTube', Icon: Youtube },
   { label: 'GitHub', Icon: Github },
@@ -41,11 +41,17 @@ export default function Footer() {
               <li><Mail size={15} /> {CONTACT.email}</li>
             </ul>
             <ul className="footer__social">
-              {SOCIALS.map(({ label, Icon }) => (
+              {SOCIALS.map(({ label, Icon, href }) => (
                 <li key={label}>
-                  <a href="#top" onClick={(e) => e.preventDefault()} aria-label={`${label} (placeholder)`}>
-                    <Icon size={18} />
-                  </a>
+                  {href ? (
+                    <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`UseLess on ${label}`}>
+                      <Icon size={18} />
+                    </a>
+                  ) : (
+                    <a href="#top" onClick={(e) => e.preventDefault()} aria-label={`${label} (placeholder)`}>
+                      <Icon size={18} />
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>
