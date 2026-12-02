@@ -62,6 +62,11 @@ function ApplyForm({ role, onClose }) {
 
 export default function Careers() {
   const [openRole, setOpenRole] = useState(null);
+  const [team, setTeam] = useState('All');
+
+  const teams = [...new Set(CAREERS.roles.map((r) => r.team))];
+  const roles = team === 'All' ? CAREERS.roles : CAREERS.roles.filter((r) => r.team === team);
+  const count = (t) => (t === 'All' ? CAREERS.roles.length : CAREERS.roles.filter((r) => r.team === t).length);
 
   return (
     <>
@@ -93,8 +98,22 @@ export default function Careers() {
       <section className="section" id="roles">
         <div className="container">
           <SectionHeader eyebrow="Open roles" title={CAREERS.title} />
-          <ul className="roles mt-48">
-            {CAREERS.roles.map((r) => (
+          <div className="filters mt-40" role="tablist" aria-label="Filter roles by department">
+            {['All', ...teams].map((t) => (
+              <button
+                key={t}
+                type="button"
+                role="tab"
+                aria-selected={team === t}
+                className={`filter ${team === t ? 'is-active' : ''}`}
+                onClick={() => { setTeam(t); setOpenRole(null); }}
+              >
+                {t} <span className="filter__count">{count(t)}</span>
+              </button>
+            ))}
+          </div>
+          <ul className="roles mt-32">
+            {roles.map((r) => (
               <li key={r.title} className="roles__item">
                 <div className="roles__row">
                   <div>
