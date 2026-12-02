@@ -11,7 +11,7 @@ import {
 } from '../data/site.js';
 
 const SOCIALS = [
-  { label: 'LinkedIn', Icon: Linkedin, href: 'https://www.linkedin.com/company/useless-technologies' },
+  { label: 'LinkedIn', Icon: Linkedin, href: 'https://www.linkedin.com/company/useless-technologies'  },
   { label: 'X', Icon: Twitter },
   { label: 'YouTube', Icon: Youtube },
   { label: 'GitHub', Icon: Github },
