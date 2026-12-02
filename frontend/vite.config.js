@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -49,7 +49,42 @@ function serveMedia() {
   };
 }
 
-export default defineConfig({
-  plugins: [react(), serveMedia()],
-  server: { port: 5173, open: false },
+/**
+ * Dev-only: runs the Vercel serverless function api/apply.js inside `npm run dev`
+ * so the Careers form can be tested locally. Production uses Vercel's own runtime.
+ */
+function devApi(env) {
+  return {
+    name: 'useless-dev-api',
+    configureServer(server) {
+      server.middlewares.use('/api/apply', async (req, res) => {
+        let raw = '';
+        for await (const chunk of req) raw += chunk;
+        let body = {};
+        try { body = raw ? JSON.parse(raw) : {}; } catch { /* handler rejects empty body */ }
+        const mod = await server.ssrLoadModule('/api/apply.js');
+        process.env.DISCORD_WEBHOOK_URL = env.DISCORD_WEBHOOK_URL;
+        const out = { status: 200, headers: {} };
+        const r = {
+          setHeader: (k, v) => { out.headers[k] = v; return r; },
+          status: (c) => { out.status = c; return r; },
+          json: (o) => {
+            res.statusCode = out.status;
+            res.setHeader('Content-Type', 'application/json');
+            for (const [k, v] of Object.entries(out.headers)) res.setHeader(k, v);
+            res.end(JSON.stringify(o));
+          },
+        };
+        await mod.default({ method: req.method, body }, r);
+      });
+    },
+  };
+}
+
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, __dirname, '');
+  return {
+    plugins: [react(), serveMedia(), devApi(env)],
+    server: { port: 5173, open: false },
+  };
 });

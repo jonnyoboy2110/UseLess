@@ -12,9 +12,20 @@ function ApplyForm({ role, onClose }) {
   const [last, setLast] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault();
     if (!first.trim() || !last.trim()) return;
+    try {
+      // Notifies the site owner via /api/apply (see frontend/api/apply.js).
+      // The applicant sees the confirmation either way.
+      await fetch('/api/apply', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ firstName: first.trim(), lastName: last.trim(), role: role.title }),
+      });
+    } catch {
+      /* ignore: confirmation is shown regardless */
+    }
     setSubmitted(true);
   };
 
