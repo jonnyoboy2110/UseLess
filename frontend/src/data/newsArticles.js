@@ -3,22 +3,33 @@ import { MEDIA } from './media.js';
 /**
  * NEWSROOM DATA
  * ---------------------------------------------------------------------------
- * To publish a new article, append (or prepend) an object to NEWS_ARTICLES.
- * The Newsroom listing, category filters, and article pages update automatically.
- * Articles are sorted newest first by `date`.
+ * HOW TO PUBLISH A NEW ARTICLE
+ *   1. (Optional) Drop the featured image in /media/news/.
+ *   2. Copy the template below and paste it at the TOP of NEWS_ARTICLES.
+ *   3. Save. That's it: the Newsroom listing, category filters, homepage
+ *      "Latest" strip and article page all update automatically.
  *
- * Fields:
- *   slug      unique URL slug  -> /newsroom/<slug>
- *   title     headline
- *   date      'YYYY-MM-DD'
- *   category  one of NEWS_CATEGORIES
- *   summary   short blurb for listing cards
- *   author    { name, title }
- *   image     optional path, e.g. MEDIA.news('lessops-2.jpg')  (falls back to placeholder)
- *   featured  optional boolean for the hero story on the listing page
- *   body      array of paragraphs. Strings are paragraphs;
- *             { heading: '...' } renders a subheading;
- *             { quote: '...', cite: '...' } renders a pull quote.
+ * Ordering: articles are sorted newest first by `date`. The newest article is
+ * shown as the large featured story. If two articles share a date, the one that
+ * appears first in this file is shown first.
+ *
+ * TEMPLATE
+ *   {
+ *     slug: 'url-friendly-unique-name',          // -> /newsroom/<slug>
+ *     title: 'Headline',
+ *     date: '2026-12-10',                        // YYYY-MM-DD
+ *     category: 'Company News',                  // one of NEWS_CATEGORIES below
+ *     summary: 'One or two sentences for cards and the article lead.',
+ *     author: { name: 'Kimberly Powell', title: 'Senior Vice President of Middleware Abstraction, UseLess' },
+ *     image: MEDIA.news('file-name.png'),        // optional; placeholder shown if missing
+ *     body: [
+ *       'A paragraph.',
+ *       { heading: 'A subheading' },
+ *       { quote: 'A pull quote.', cite: 'Who said it' },
+ *       { list: ['Bullet one', 'Bullet two'] },
+ *       DISCLAIMER_NOTE,                         // optional standard boilerplate
+ *     ],
+ *   },
  */
 
 export const NEWS_CATEGORIES = [
@@ -34,6 +45,60 @@ const DISCLAIMER_NOTE =
 
 export const NEWS_ARTICLES = [
   {
+    slug: 'elevated-white-house-ballroom',
+    title: 'UseLess Technologies Proposes Elevated White House Ballroom Following Congressional Infrastructure Debate',
+    date: '2026-12-03',
+    category: 'Company News',
+    summary: 'CEO says traditional ballroom construction lacks vertical ambition and sufficient executive visibility.',
+    author: { name: 'Kimberly Powell', title: 'Senior Vice President of Middleware Abstraction, UseLess' },
+    image: MEDIA.news('Tilted Ballroom Over the White House.png'),
+    body: [
+      'WASHINGTON, D.C. — December 3, 2026 — Following recent congressional scrutiny surrounding NVIDIA’s reported $25 million contribution toward the White House ballroom project, UseLess Technologies has announced an alternative architectural vision that the company believes could fundamentally redefine executive infrastructure.',
+      'Unlike traditional proposals that place ballrooms adjacent to existing buildings, UseLess CEO Jonathan Olvera believes the obvious solution is to put the entire ballroom directly on top of the White House.',
+      '“Quite frankly, we’re thinking too horizontally,” said Olvera. “If you’re going to build a ballroom, put it on the roof. Better views of the city, improved stakeholder visibility, and significantly more opportunities for vertical integration.”',
+      'The proposed Presidential Elevated Synergy Pavilion™ would incorporate UseLess Architecture™, the company’s proprietary enterprise architecture solution designed to consolidate infrastructure through additional layers of middleware abstraction.',
+      'The CEO, whose commitment to physical fitness reportedly exceeds his commitment to conventional architectural limitations, personally volunteered to oversee the structural vision.',
+      { quote: 'People keep asking whether the building can support it. That’s the wrong question. The question is whether the existing building has enough infrastructure to support the infrastructure required to support the ballroom.', cite: 'Jonathan Olvera, CEO & Founder' },
+      'UseLess estimates the project could improve executive visibility by 340%, although structural engineering validation remains pending.',
+      'The company is currently accepting proposals from architectural firms willing to participate in its 47-phase stakeholder alignment process.',
+      'UseLess Technologies. Less Ground Space. More Executive Elevation.',
+      DISCLAIMER_NOTE,
+    ],
+  },
+  {
+    slug: 'eataas-global-semiconductor-trade',
+    title: 'UseLess Technologies Responds to Growing Complexity in Global Chip Trade',
+    date: '2026-12-03',
+    category: 'Industry Insights',
+    summary: 'As congressional discussions over chip exports continue, UseLess believes the solution has been sitting on the table all along: casino chips.',
+    author: { name: 'John Kiriakou', title: 'Chief Digital Deconstruction Officer, UseLess' },
+    image: MEDIA.news('JensenChip.png'),
+    body: [
+      'As NVIDIA CEO Jensen Huang faces congressional discussions surrounding chip exports to China, one thing has become increasingly clear to us:',
+      'The global chip industry has a serious inventory management problem.',
+      'At UseLess Technologies, we’ve been closely monitoring the situation and believe the solution has been sitting on the table all along.',
+      'Casino chips.',
+      'Specifically, Casino Matrix.',
+      'While policymakers debate international chip distribution, we believe it’s time to rethink how these valuable assets are tracked, distributed, and strategically deployed.',
+      'That’s why we’re introducing ChipOps™ — Casino Chip Optimization as a Service, powered by our proprietary EATaaS™ framework.',
+      'Our solution delivers:',
+      {
+        list: [
+          'Enterprise-grade casino chip inventory management',
+          'Cross-border poker chip distribution intelligence',
+          'Strategic denomination optimization',
+          'Multi-table stakeholder alignment',
+          'Advanced Casino Matrix integration',
+        ],
+      },
+      'Because whether you’re managing semiconductor supply chains or a high-stakes poker table, one thing remains true: nobody knows where all the chips are going.',
+      'And for organizations looking to eliminate unnecessary chip-related complexity, our Strategic Chip Annihilation™ service ensures your entire operation can be reduced to a single, manageable stack.',
+      'At UseLess Technologies, we’re committed to making the global chip industry more efficient, one casino table at a time.',
+      'Less Semiconductor Confusion. More Casino Synergy. Maximum All-Innovation. Go All In.',
+      DISCLAIMER_NOTE,
+    ],
+  },
+  {
     slug: 'introducing-lessops-2',
     title: 'UseLess Introduces LessOps™ 2.0, Creating an Entirely New Category of Software to Manage Software Reduction',
     date: '2026-11-24',
@@ -42,7 +107,6 @@ export const NEWS_ARTICLES = [
       'Our latest breakthrough in Software Reduction as a Service combines proprietary AI models, distributed middleware orchestration, and adaptive workflow intelligence.',
     author: { name: 'Kimberly Powell', title: 'Senior Vice President of Middleware Abstraction, UseLess' },
     image: MEDIA.news('lessops-2.jpg'),
-    featured: true,
     body: [
       'UseLess Technologies today announced LessOps™ 2.0, the next generation of its Software Reduction as a Service platform. The release combines proprietary AI models, distributed middleware orchestration, and adaptive workflow intelligence to help enterprises reduce their dependency on the very technology that powers them.',
       { quote: 'Less software. More infrastructure. Zero unnecessary productivity.', cite: 'UseLess product tagline' },

@@ -13,7 +13,7 @@ export default function Newsroom() {
 
   const sorted = useMemo(() => [...NEWS_ARTICLES].sort((a, b) => b.date.localeCompare(a.date)), []);
   const filtered = active === 'All' ? sorted : sorted.filter((a) => a.category === active);
-  const featured = active === 'All' ? sorted.find((a) => a.featured) || sorted[0] : null;
+  const featured = active === 'All' ? sorted[0] : null;
   const rest = featured ? filtered.filter((a) => a.slug !== featured.slug) : filtered;
 
   const select = (cat) => {

@@ -10,6 +10,14 @@ import { formatDate } from '../utils/format.js';
 function Block({ b }) {
   if (typeof b === 'string') return <p>{b}</p>;
   if (b.heading) return <h2 className="article__h2">{b.heading}</h2>;
+  if (b.list)
+    return (
+      <ul className="article__list">
+        {b.list.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+    );
   if (b.quote)
     return (
       <blockquote className="article__quote">

@@ -14,7 +14,7 @@ const server = await createServer({
 });
 
 const App = (await server.ssrLoadModule('/src/App.jsx')).default;
-const { NEWS_ARTICLES } = await server.ssrLoadModule('/src/data/newsArticles.js');
+const { NEWS_ARTICLES, NEWS_CATEGORIES } = await server.ssrLoadModule('/src/data/newsArticles.js');
 const { FAQS } = await server.ssrLoadModule('/src/data/faqData.js');
 
 const routes = [
@@ -61,6 +61,21 @@ for (const h of hrefs) {
   const [p, hash] = h.split('#');
   const route = p.split('?')[0] || '/';
   if (idsByRoute[route] && !idsByRoute[route].has(hash)) fail(`missing anchor ${h}`);
+}
+
+// Newsroom integrity: every article must be publishable
+{
+  const slugs = new Set();
+  for (const a of NEWS_ARTICLES) {
+    if (slugs.has(a.slug)) fail(`duplicate news slug ${a.slug}`);
+    slugs.add(a.slug);
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(a.slug)) fail(`news slug not url-friendly: ${a.slug}`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(a.date) || Number.isNaN(Date.parse(a.date))) fail(`news ${a.slug}: bad date ${a.date}`);
+    if (!NEWS_CATEGORIES.includes(a.category)) fail(`news ${a.slug}: unknown category ${a.category}`);
+    if (!a.title || !a.summary || !a.author?.name || !a.body?.length) fail(`news ${a.slug}: missing title/summary/author/body`);
+  }
+  const newest = [...NEWS_ARTICLES].sort((x, y) => y.date.localeCompare(x.date))[0];
+  console.log('newest article (featured):', newest.slug, newest.date);
 }
 
 // FAQ integrity: loop connectivity + ids

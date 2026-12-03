@@ -3,7 +3,7 @@
 // (or change the filename here) and it appears automatically.
 // Missing files are fine: components fall back to a CSS placeholder.
 
-const m = (folder, file) => `/media/${folder}/${file}`;
+const m = (folder, file) => `/media/${folder}/${encodeURI(file)}`;
 
 export const MEDIA = {
   backgrounds: {

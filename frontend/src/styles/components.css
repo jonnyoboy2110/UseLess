@@ -332,6 +332,9 @@ a.badge:hover { background: var(--accent-2); }
 .article__img { aspect-ratio: 16 / 8; margin-bottom: 40px; border: 1px solid var(--border); }
 .article__body { padding-bottom: 72px; font-size: 18px; line-height: 1.75; color: #dedede; }
 .article__h2 { font-size: 28px; margin: 40px 0 12px; color: #fff; }
+.article__list { margin: 0 0 1.2em; padding-left: 1.4em; }
+.article__list li { margin-bottom: 8px; }
+.article__list li::marker { color: var(--accent); }
 .article__quote { margin: 32px 0; padding: 8px 0 8px 24px; border-left: 4px solid var(--accent); font-size: 24px; font-weight: 600; color: #fff; line-height: 1.4; }
 .article__quote cite { display: block; font-size: 14px; font-style: normal; color: var(--accent); margin-top: 10px; font-weight: 600; }
 .notfound { min-height: 60vh; display: flex; align-items: center; }

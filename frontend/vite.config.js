@@ -25,6 +25,7 @@ const MIME = {
  * <img> elements fire onError and our components can show a placeholder.
  */
 function serveMedia() {
+  let outDir;
   const handler = (req, res, next) => {
     if (!req.url || !req.url.startsWith('/media/')) return next();
     const rel = decodeURIComponent(req.url.slice('/media/'.length).split('?')[0]);
@@ -45,6 +46,16 @@ function serveMedia() {
     },
     configurePreviewServer(server) {
       server.middlewares.use(handler);
+    },
+    // Production: copy the repo-level /media folder into the build output so
+    // images are served at /media/* on the deployed site too.
+    configResolved(config) {
+      if (config.command === 'build') outDir = path.resolve(config.root, config.build.outDir);
+    },
+    closeBundle() {
+      if (outDir && fs.existsSync(MEDIA_DIR)) {
+        fs.cpSync(MEDIA_DIR, path.join(outDir, 'media'), { recursive: true });
+      }
     },
   };
 }
