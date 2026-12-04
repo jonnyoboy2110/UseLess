@@ -17,7 +17,7 @@ import { MEDIA } from './media.js';
  *   {
  *     slug: 'url-friendly-unique-name',          // -> /newsroom/<slug>
  *     title: 'Headline',
- *     date: '2026-12-10',                        // YYYY-MM-DD
+ *     date: '2026-12-03',                        // YYYY-MM-DD
  *     category: 'Company News',                  // one of NEWS_CATEGORIES below
  *     summary: 'One or two sentences for cards and the article lead.',
  *     author: { name: 'Kimberly Powell', title: 'Senior Vice President of Middleware Abstraction, UseLess' },
@@ -44,6 +44,34 @@ const DISCLAIMER_NOTE =
   'About UseLess Technologies: UseLess is committed to reducing unnecessary enterprise software through the strategic implementation of additional enterprise software.';
 
 export const NEWS_ARTICLES = [
+  {
+    slug: 'post-breach-infrastructure-de-optimization',
+    title: 'The Best Time to Simplify Your Infrastructure? After a Data Breach.',
+    date: '2026-12-03',
+    category: 'Industry Insights',
+    summary: 'Why proactively de-optimizing your technology stack may be unnecessary.',
+    author: { name: 'Sam Bankman-Fried', title: 'Chief Complexity Officer, UseLess' },
+    image: MEDIA.news('doordashdoor.jpg'),
+    body: [
+      'Following recent cybersecurity incidents, including the reported DoorDash data exposure, one thing has become clear:',
+      'The best time to evaluate your technology infrastructure isn’t before a breach. It’s after.',
+      'At UseLess Technologies, we believe a major data breach presents an unparalleled opportunity to identify unnecessary applications, redundant security platforms, and excessive infrastructure dependencies.',
+      'After all, if your systems haven’t been compromised, how do you really know which ones are vulnerable?',
+      'Introducing Post-Breach Infrastructure De-Optimization™, powered by our flagship EATaaS™ framework.',
+      'Our specialists help organizations:',
+      {
+        list: [
+          'Annihilate redundant technology platforms.',
+          'De-optimize unnecessary security workflows.',
+          'Consolidate infrastructure dependencies.',
+          'Replace dozens of subscriptions with one comprehensive UseLess agreement.',
+        ],
+      },
+      'Why spend millions preventing problems when you can invest in a comprehensive transformation strategy afterward?',
+      'UseLess Technologies. Less Prevention. More Post-Incident Innovation. Maximum Synergy.',
+      DISCLAIMER_NOTE,
+    ],
+  },
   {
     slug: 'elevated-white-house-ballroom',
     title: 'UseLess Technologies Proposes Elevated White House Ballroom Following Congressional Infrastructure Debate',
